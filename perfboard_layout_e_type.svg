@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="708" viewBox="0 0 920 708" role="img" aria-labelledby="title description">
+  <title id="title">AE-E-TH ユニバーサル基板 実機の部品配置</title>
+  <desc id="description">36 × 23.5 mm、2.54 mmピッチ、13列8行の基板。映像はA列、音声はD列。各列の1番はAVI2HDMIへの出力、2–3番は抵抗、5–6番は電解コンデンサー（6番がプラス）、8番はファミコンのメイン基板からの信号を受ける端子。電源MLCCはE1とE4、電源電解コンデンサーC1はF1とF4（F1がプラス）。ファミコンのメイン基板への5 VはG1、GNDはG7、電源スイッチの端子はH1（USB-C側）とH2（G1側）。AVI2HDMIの共通GNDはG4。AVI2HDMIの5 Vはファミコンと別給電。5.1 kΩ抵抗はH4とH5およびH6とH7。USB-C DIP化キットはI1からI7とL1、M1、L7、M7。はんだ面は左右反転した穴座標と端子位置を示す。</desc>
+  <defs>
+    <style>
+      text { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #182532; }
+      .coordinate { font: 13px monospace; text-anchor: middle; }
+      .caption { font-size: 14px; fill: #435466; }
+      .module-label text { font-size: 10px; fill: #fff; }
+      .lead { fill: none; stroke: #53616d; stroke-width: 2; }
+      .capacitor-body { fill: #ced8de; fill-opacity: 0.65; stroke: #364254; stroke-width: 1.5; }
+      .capacitor-label { font-size: 10px; font-weight: 700; text-anchor: middle; }
+      .polarity { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 2; }
+    </style>
+    <g id="pad">
+      <circle r="9" fill="#d6aa54" stroke="#996d20" stroke-width="0.7"/>
+      <circle r="5" fill="#17262b"/>
+    </g>
+    <g id="pad-row">
+      <use href="#pad" x="27.6"/>
+      <use href="#pad" x="53"/>
+      <use href="#pad" x="78.4"/>
+      <use href="#pad" x="103.8"/>
+      <use href="#pad" x="129.2"/>
+      <use href="#pad" x="154.6"/>
+      <use href="#pad" x="180"/>
+      <use href="#pad" x="205.4"/>
+      <use href="#pad" x="230.8"/>
+      <use href="#pad" x="256.2"/>
+      <use href="#pad" x="281.6"/>
+      <use href="#pad" x="307"/>
+      <use href="#pad" x="332.4"/>
+    </g>
+    <g id="board">
+      <rect width="360" height="235" fill="#edf4de" stroke="#567050" stroke-width="1.5"/>
+      <use href="#pad-row" y="28.6"/>
+      <use href="#pad-row" y="54"/>
+      <use href="#pad-row" y="79.4"/>
+      <use href="#pad-row" y="104.8"/>
+      <use href="#pad-row" y="130.2"/>
+      <use href="#pad-row" y="155.6"/>
+      <use href="#pad-row" y="181"/>
+      <use href="#pad-row" y="206.4"/>
+    </g>
+    <g id="row-labels" class="coordinate" dominant-baseline="central">
+      <text x="-17" y="28.6">1</text>
+      <text x="-17" y="54">2</text>
+      <text x="-17" y="79.4">3</text>
+      <text x="-17" y="104.8">4</text>
+      <text x="-17" y="130.2">5</text>
+      <text x="-17" y="155.6">6</text>
+      <text x="-17" y="181">7</text>
+      <text x="-17" y="206.4">8</text>
+    </g>
+    <circle id="terminal" r="6" fill="#eaf6ff" stroke="#165a88" stroke-width="2"/>
+    <g id="resistor">
+      <rect x="-7" y="-11" width="14" height="22" rx="6" fill="#3277ae" stroke="#134774"/>
+      <path d="M-6 -4h12M-6 1h12M-6 6h12" stroke="#183754" stroke-width="2"/>
+    </g>
+    <g id="av-terminals">
+      <use href="#terminal" y="28.6"/>
+      <use href="#terminal" y="54"/>
+      <use href="#terminal" y="79.4"/>
+      <use href="#terminal" y="130.2"/>
+      <use href="#terminal" y="155.6"/>
+      <use href="#terminal" y="206.4"/>
+    </g>
+    <g id="av-components">
+      <path class="lead" d="M0 54v25.4 M0 130.2v25.4"/>
+      <use href="#resistor" transform="translate(0 66.7) scale(1 .65)"/>
+    </g>
+    <g id="confirmed-terminals">
+      <use href="#av-terminals" x="27.6"/>
+      <use href="#av-terminals" x="103.8"/>
+      <use href="#terminal" x="129.2" y="28.6"/>
+      <use href="#terminal" x="129.2" y="104.8"/>
+      <use href="#terminal" x="154.6" y="28.6"/>
+      <use href="#terminal" x="154.6" y="104.8"/>
+      <use href="#terminal" x="180" y="28.6"/>
+      <use href="#terminal" x="180" y="104.8"/>
+      <use href="#terminal" x="180" y="181"/>
+      <use href="#terminal" x="205.4" y="28.6"/>
+      <use href="#terminal" x="205.4" y="54"/>
+      <use href="#terminal" x="205.4" y="104.8"/>
+      <use href="#terminal" x="205.4" y="130.2"/>
+      <use href="#terminal" x="205.4" y="155.6"/>
+      <use href="#terminal" x="205.4" y="181"/>
+      <use href="#terminal" x="230.8" y="28.6"/>
+      <use href="#terminal" x="230.8" y="54"/>
+      <use href="#terminal" x="230.8" y="79.4"/>
+      <use href="#terminal" x="230.8" y="104.8"/>
+      <use href="#terminal" x="230.8" y="130.2"/>
+      <use href="#terminal" x="230.8" y="155.6"/>
+      <use href="#terminal" x="230.8" y="181"/>
+      <use href="#terminal" x="307" y="28.6"/>
+      <use href="#terminal" x="332.4" y="28.6"/>
+      <use href="#terminal" x="307" y="181"/>
+      <use href="#terminal" x="332.4" y="181"/>
+    </g>
+  </defs>
+  <rect width="920" height="708" fill="#fff"/>
+  <text x="32" y="36" font-size="24" font-weight="700">AE-E-TH 実機の部品配置</text>
+  <text x="32" y="62" class="caption">Eタイプ　36 × 23.5 mm　2.54 mmピッチ　13列 × 8行</text>
+  <g id="component-side" transform="translate(60 132)">
+    <text x="0" y="-39" font-size="18" font-weight="700">部品面</text>
+    <use href="#board"/>
+    <use href="#row-labels"/>
+    <g class="coordinate">
+      <text x="27.6" y="-9">A</text>
+      <text x="53" y="-9">B</text>
+      <text x="78.4" y="-9">C</text>
+      <text x="103.8" y="-9">D</text>
+      <text x="129.2" y="-9">E</text>
+      <text x="154.6" y="-9">F</text>
+      <text x="180" y="-9">G</text>
+      <text x="205.4" y="-9">H</text>
+      <text x="230.8" y="-9">I</text>
+      <text x="256.2" y="-9">J</text>
+      <text x="281.6" y="-9">K</text>
+      <text x="307" y="-9">L</text>
+      <text x="332.4" y="-9">M</text>
+    </g>
+    <g id="components">
+      <use href="#av-components" x="27.6"/>
+      <use href="#av-components" x="103.8"/>
+      <path class="lead" d="M129.2 28.6v76.2m25.4-76.2v76.2m50.8 0v25.4m0 25.4V181"/>
+      <!-- Component outlines use the board scale of 10 SVG units per mm. -->
+      <g id="capacitor-bodies">
+        <circle id="c1-body" cx="154.6" cy="66.7" r="25" class="capacitor-body"/>
+        <rect id="c2-body" x="115.2" y="47.7" width="28" height="38" rx="6" fill="#75bee3" fill-opacity="0.72" stroke="#1c5f88" stroke-width="1.5"/>
+        <circle id="c3-body" cx="27.6" cy="142.9" r="40" class="capacitor-body"/>
+        <circle id="c4-body" cx="103.8" cy="142.9" r="25" class="capacitor-body"/>
+        <text x="154.6" y="70.3" class="capacitor-label">C1</text>
+        <text x="129.2" y="70.3" class="capacitor-label">C2</text>
+        <text x="27.6" y="146.5" class="capacitor-label">C3</text>
+        <text x="103.8" y="146.5" class="capacitor-label">C4</text>
+        <text x="165.6" y="33.1" class="polarity">+</text>
+        <text x="38.6" y="160.1" class="polarity">+</text>
+        <text x="114.8" y="160.1" class="polarity">+</text>
+      </g>
+      <use href="#resistor" transform="translate(205.4 117.5) scale(1 .65)"/>
+      <use href="#resistor" transform="translate(205.4 168.3) scale(1 .65)"/>
+      <g id="usb-c-module">
+        <rect x="219" y="15" width="139" height="179" rx="3" fill="#245f48" stroke="#123b30" stroke-width="1.5"/>
+        <g class="module-label">
+          <text x="242" y="32">VBUS</text>
+          <text x="242" y="57.4">D−</text>
+          <text x="242" y="82.8">D+</text>
+          <text x="242" y="108.2">GND</text>
+          <text x="242" y="133.6">CC1</text>
+          <text x="242" y="159">CC2</text>
+          <text x="242" y="184.4">GND</text>
+        </g>
+        <rect x="292" y="65" width="77" height="80" rx="8" fill="#cbd5dc" stroke="#657786" stroke-width="1.5"/>
+        <path d="M365 73v64" stroke="#657786" stroke-width="2"/>
+        <text x="330" y="109" font-size="13" font-weight="700" text-anchor="middle">USB-C</text>
+      </g>
+      <use href="#confirmed-terminals"/>
+    </g>
+  </g>
+  <g id="solder-side" transform="translate(500 132)">
+    <text x="0" y="-39" font-size="18" font-weight="700">はんだ面（部品面の左右反転）</text>
+    <use href="#board"/>
+    <use href="#confirmed-terminals" transform="translate(360 0) scale(-1 1)"/>
+    <use href="#row-labels"/>
+    <g class="coordinate">
+      <text x="332.4" y="-9">A</text>
+      <text x="307" y="-9">B</text>
+      <text x="281.6" y="-9">C</text>
+      <text x="256.2" y="-9">D</text>
+      <text x="230.8" y="-9">E</text>
+      <text x="205.4" y="-9">F</text>
+      <text x="180" y="-9">G</text>
+      <text x="154.6" y="-9">H</text>
+      <text x="129.2" y="-9">I</text>
+      <text x="103.8" y="-9">J</text>
+      <text x="78.4" y="-9">K</text>
+      <text x="53" y="-9">L</text>
+      <text x="27.6" y="-9">M</text>
+    </g>
+  </g>
+  <text x="60" y="394" font-size="16" font-weight="700">映像（A列）</text>
+  <text x="500" y="394" font-size="16" font-weight="700">音声（D列）</text>
+  <text x="60" y="509" font-size="16" font-weight="700">電源・USB-C</text>
+  <text x="500" y="509" font-size="16" font-weight="700">基板・筐体内の部品</text>
+  <g class="caption">
+    <text x="60" y="416">A1　AVI2HDMIへの出力</text>
+    <text x="60" y="436">A2–A3　R3　100 Ω（MFS25F100RB）</text>
+    <text x="60" y="456">A5–A6　C3　470 µF / 16 V（16WXA470MEFC8X9、A6が＋）</text>
+    <text x="60" y="476">A8　ファミコンのメイン基板からの信号入力</text>
+    <text x="500" y="416">D1　AVI2HDMIへの出力</text>
+    <text x="500" y="436">D2–D3　R4　1 kΩ（MFS25F1KB）</text>
+    <text x="500" y="456">D5–D6　C4　47 µF / 16 V（16PX47MEFC5X11、D6が＋）</text>
+    <text x="500" y="476">D8　ファミコンのメイン基板からの信号入力</text>
+    <text x="60" y="531">E1–E4　C2　0.1 µF / 50 V X7R（R15X7R104J2L705Y）</text>
+    <text x="60" y="551">F1–F4　C1　100 µF / 16 V（16PX100MEFC5X11、F1が＋）</text>
+    <text x="60" y="571">H4–H5・H6–H7　R1・R2　各5.1 kΩ（MFS25F5K1B）</text>
+    <text x="60" y="591">I1〜I7・L1・M1・L7・M7　U1（AE-USB2.0-TYPE-C）</text>
+    <text x="60" y="611">I1〜I7　ピンヘッダー7ピン分（PHA-1x40SG）</text>
+    <text x="60" y="631">G1（5 V）・G7（GND）　ファミコンのメイン基板</text>
+    <text x="60" y="651">電源スイッチ　H1（USB-C側）・H2（G1側）</text>
+    <text x="500" y="531">Eタイプ基板（AE-E-TH、秋月 112725）</text>
+    <text x="500" y="551">筐体内蔵のAVI2HDMI（IC-RC2HD）　G4（共通GND）</text>
+    <text x="500" y="571">AVI2HDMIの5 Vはファミコンと別給電。</text>
+    <text x="500" y="591">ファミコンのメイン基板　150 Ω（MFS25F150RB）</text>
+    <text x="500" y="611">リセッタブルヒューズ（MF-RX135/72-0）　未搭載</text>
+    <text x="500" y="631">外形　C1・C4 Ø5 mm、C3 Ø8 mm、C2 最大 2.8 × 3.8 mm</text>
+    <text x="81" y="682">位置を確認した端子</text>
+    <text x="500" y="652">本体の中心はリード穴2点の中間に仮置き。</text>
+    <text x="500" y="672">裏面配線は未記入。</text>
+  </g>
+  <use href="#terminal" x="66" y="677"/>
+</svg>
