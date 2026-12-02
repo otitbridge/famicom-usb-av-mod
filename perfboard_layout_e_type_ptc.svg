@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="722" viewBox="0 0 1360 722" role="img" aria-labelledby="title description">
+  <title id="title">AE-E-THにPTCを組み込む再配置と配線案</title>
+  <desc id="description">未製作の配置・配線案。部品面、左右反転したはんだ面、部品面の向きで裏面配線を透かした重ね合わせ面を示す。USB-CからPTCと本体スイッチを経由してファミコンとAVI2HDMIに給電する。AVI2HDMIへはF3から5 V、E3から電源GNDを接続する。AV共通GNDのF6はE3と同じGNDにつながる。</desc>
+  <defs>
+    <style>
+      text { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #182532; }
+      .caption { font-size: 14px; }
+      .heading { font-size: 17px; font-weight: 700; }
+      .coordinate { font: 13px monospace; text-anchor: middle; }
+      .part-label { font-size: 11px; font-weight: 700; text-anchor: middle; }
+      .resistor-label { paint-order: stroke; stroke: #fff; stroke-width: 2.5; }
+      .module-label { font-size: 11px; fill: #fff; }
+      .body { fill: #d7e2e9; fill-opacity: .86; stroke: #3b5263; stroke-width: 1.5; }
+      .lead { fill: none; stroke: #53616d; stroke-width: 1.5; }
+      .wiring path { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+      .junction { fill: currentColor; }
+      .vbus { color: #5c728c; }
+      .ptc { color: #754895; }
+      .power { color: #205ab4; }
+      .ground { color: #1b1b1b; }
+      .cc { color: #047267; }
+      .video { color: #b18600; }
+      .audio { color: #c23138; }
+    </style>
+    <pattern id="pads" x="14.9" y="15.9" width="25.4" height="25.4" patternUnits="userSpaceOnUse">
+      <circle cx="12.7" cy="12.7" r="9" fill="#d6aa54" stroke="#996d20" stroke-width=".7"/>
+      <circle cx="12.7" cy="12.7" r="5" fill="#17262b"/>
+    </pattern>
+    <circle id="terminal" r="5.5" fill="#f3faff" stroke="#1d608b" stroke-width="2"/>
+    <circle id="external" r="6.5" fill="#fff" stroke="currentColor" stroke-width="3"/>
+    <circle id="resistor" r="9" fill="#5f98c1" stroke="#234b70" stroke-width="1.5"/>
+  </defs>
+  <rect width="1360" height="722" fill="#fff"/>
+  <text x="32" y="38" font-size="25" font-weight="700">AE-E-THにPTCを組み込む再配置と配線案</text>
+  <text x="32" y="66" class="caption">未製作　36 × 23.5 mm　2.54 mmピッチ　USB-Cモジュールは実機と同じ位置</text>
+
+  <!-- Board view uses 10 drawing units per millimetre. -->
+  <g id="component-side" transform="translate(60 129)">
+    <text x="0" y="-38" class="heading">部品面</text>
+    <g id="board-grid">
+      <rect width="360" height="235" fill="#edf4de" stroke="#567050" stroke-width="1.5"/>
+      <rect x="14.9" y="15.9" width="330.2" height="203.2" fill="url(#pads)"/>
+    </g>
+    <g id="front-columns" class="coordinate">
+      <text x="27.6" y="-9">A</text>
+      <text x="53" y="-9">B</text>
+      <text x="78.4" y="-9">C</text>
+      <text x="103.8" y="-9">D</text>
+      <text x="129.2" y="-9">E</text>
+      <text x="154.6" y="-9">F</text>
+      <text x="180" y="-9">G</text>
+      <text x="205.4" y="-9">H</text>
+      <text x="230.8" y="-9">I</text>
+      <text x="256.2" y="-9">J</text>
+      <text x="281.6" y="-9">K</text>
+      <text x="307" y="-9">L</text>
+      <text x="332.4" y="-9">M</text>
+    </g>
+    <g id="rows" class="coordinate">
+      <text x="-17" y="33.1">1</text>
+      <text x="-17" y="58.5">2</text>
+      <text x="-17" y="83.9">3</text>
+      <text x="-17" y="109.3">4</text>
+      <text x="-17" y="134.7">5</text>
+      <text x="-17" y="160.1">6</text>
+      <text x="-17" y="185.5">7</text>
+      <text x="-17" y="210.9">8</text>
+    </g>
+    <g id="component-bodies">
+      <path class="lead" d="M27.6 54v25.4 M103.8 79.4v25.4 M205.4 104.8v25.4 M205.4 155.6V181"/>
+      <use id="r3-body" href="#resistor" x="27.6" y="54"/>
+      <use id="r4-body" href="#resistor" x="103.8" y="79.4"/>
+      <use id="r1-body" href="#resistor" x="205.4" y="104.8"/>
+      <use id="r2-body" href="#resistor" x="205.4" y="155.6"/>
+      <rect id="ptc-body" data-pads="D1 F1" x="67.9" y="13.1" width="122.6" height="31" rx="3" fill="#efd484" stroke="#806012" stroke-width="1.5"/>
+      <circle id="c1-body" data-pads="F4 F5" cx="154.6" cy="117.5" r="25" class="body"/>
+      <rect id="c2-body" data-pads="G7 G8" x="166" y="174.7" width="28" height="38" rx="5" fill="#92cce6" stroke="#1c5f88" stroke-width="1.5"/>
+      <circle id="c3-body" data-pads="B5 B6" cx="53" cy="142.9" r="40" class="body"/>
+      <circle id="c4-body" data-pads="E7 E8" cx="129.2" cy="193.7" r="25" class="body"/>
+      <g class="part-label">
+        <text x="129.2" y="32.5">PTC</text>
+        <text x="154.6" y="121.5">C1</text>
+        <text x="180" y="197.7">C2</text>
+        <text x="53" y="146.9">C3</text>
+        <text x="129.2" y="197.7">C4</text>
+        <text x="43" y="58" class="resistor-label">R3</text>
+        <text x="88" y="83" class="resistor-label">R4</text>
+        <text x="190" y="108.5" class="resistor-label">R1</text>
+        <text x="190" y="160" class="resistor-label">R2</text>
+      </g>
+      <g id="usb-c-module">
+        <rect x="219" y="15" width="139" height="179" rx="3" fill="#245f48" stroke="#123b30" stroke-width="1.5"/>
+        <text x="242" y="32.5" class="module-label">VBUS</text>
+        <text x="242" y="108.5" class="module-label">GND</text>
+        <text x="242" y="133.9" class="module-label">CC1</text>
+        <text x="242" y="159.3" class="module-label">CC2</text>
+        <text x="242" y="184.7" class="module-label">GND</text>
+        <rect x="292" y="65" width="77" height="80" rx="8" fill="#cbd5dc" stroke="#657786" stroke-width="1.5"/>
+        <text x="330" y="109" font-size="13" font-weight="700" text-anchor="middle">USB-C</text>
+      </g>
+    </g>
+    <g id="component-terminals">
+      <use href="#terminal" x="103.8" y="28.6"/>
+      <use href="#terminal" x="154.6" y="28.6"/>
+      <use href="#terminal" x="154.6" y="104.8"/>
+      <use href="#terminal" x="154.6" y="130.2"/>
+      <use href="#terminal" x="180" y="181"/>
+      <use href="#terminal" x="180" y="206.4"/>
+      <use href="#terminal" x="53" y="130.2"/>
+      <use href="#terminal" x="53" y="155.6"/>
+      <use href="#terminal" x="129.2" y="181"/>
+      <use href="#terminal" x="129.2" y="206.4"/>
+      <use href="#terminal" x="27.6" y="54"/>
+      <use href="#terminal" x="27.6" y="79.4"/>
+      <use href="#terminal" x="103.8" y="79.4"/>
+      <use href="#terminal" x="103.8" y="104.8"/>
+      <use href="#terminal" x="205.4" y="104.8"/>
+      <use href="#terminal" x="205.4" y="130.2"/>
+      <use href="#terminal" x="205.4" y="155.6"/>
+      <use href="#terminal" x="205.4" y="181"/>
+      <use href="#terminal" x="230.8" y="28.6"/>
+      <use href="#terminal" x="230.8" y="54"/>
+      <use href="#terminal" x="230.8" y="79.4"/>
+      <use href="#terminal" x="230.8" y="104.8"/>
+      <use href="#terminal" x="230.8" y="130.2"/>
+      <use href="#terminal" x="230.8" y="155.6"/>
+      <use href="#terminal" x="230.8" y="181"/>
+      <use href="#terminal" x="307" y="28.6"/>
+      <use href="#terminal" x="332.4" y="28.6"/>
+      <use href="#terminal" x="307" y="181"/>
+      <use href="#terminal" x="332.4" y="181"/>
+    </g>
+    <g id="external-terminals">
+      <use href="#external" data-pad="A1" x="27.6" y="28.6" color="#b18600"/>
+      <use href="#external" data-pad="B1" x="53" y="28.6" color="#c23138"/>
+      <use href="#external" data-pad="F3" x="154.6" y="79.4" color="#205ab4"/>
+      <use href="#external" data-pad="E3" x="129.2" y="79.4" color="#1b1b1b"/>
+      <use href="#external" data-pad="F6" x="154.6" y="155.6" color="#1b1b1b"/>
+      <use href="#external" data-pad="A8" x="27.6" y="206.4" color="#b18600"/>
+      <use href="#external" data-pad="C8" x="78.4" y="206.4" color="#c23138"/>
+      <use href="#external" data-pad="G3" x="180" y="79.4" color="#205ab4"/>
+      <use href="#external" data-pad="G6" x="180" y="155.6" color="#1b1b1b"/>
+      <use href="#external" data-pad="H1" x="205.4" y="28.6" color="#205ab4"/>
+      <use href="#external" data-pad="H2" x="205.4" y="54" color="#205ab4"/>
+    </g>
+    <g id="polarity-marks" class="part-label">
+      <text x="165" y="108.5">+</text>
+      <text x="64" y="159.5">+</text>
+      <text x="140.2" y="210.2">+</text>
+    </g>
+  </g>
+
+  <g id="solder-side" transform="translate(500 129)">
+    <text x="0" y="-38" class="heading">はんだ面（部品面の左右反転）</text>
+    <use href="#board-grid"/>
+    <use href="#rows"/>
+    <g class="coordinate">
+      <text x="27.6" y="-9">M</text>
+      <text x="53" y="-9">L</text>
+      <text x="78.4" y="-9">K</text>
+      <text x="103.8" y="-9">J</text>
+      <text x="129.2" y="-9">I</text>
+      <text x="154.6" y="-9">H</text>
+      <text x="180" y="-9">G</text>
+      <text x="205.4" y="-9">F</text>
+      <text x="230.8" y="-9">E</text>
+      <text x="256.2" y="-9">D</text>
+      <text x="281.6" y="-9">C</text>
+      <text x="307" y="-9">B</text>
+      <text x="332.4" y="-9">A</text>
+    </g>
+    <g transform="translate(360 0) scale(-1 1)">
+      <g id="board-wiring" class="wiring" aria-label="はんだ面のジャンパ線">
+        <path class="vbus" data-pads="I1 F1" d="M154.6 28.6V41.3H230.8V28.6"/>
+        <path class="ptc" data-pads="D1 H1" d="M205.4 28.6V15.9H116.5V28.6H103.8"/>
+        <path class="power" data-pads="H2 G3 F3 F4 G7" d="M154.6 79.4H180 M167.3 79.4V181H180 M180 79.4H192.7V66.7H205.4V54 M167.3 104.8H154.6"/>
+        <circle class="junction power" cx="167.3" cy="79.4" r="2.6"/>
+        <circle class="junction power" cx="167.3" cy="104.8" r="2.6"/>
+        <path class="ground" data-pads="I4 I7 H4 H7 F5 G8 G6 F6 E3" d="M205.4 104.8H230.8 M205.4 104.8V117.5H192.7V181H205.4 M192.7 155.6H180 M192.7 181V193.7H141.9V79.4H129.2 M141.9 155.6H154.6 M180 193.7V206.4 M205.4 181H230.8 M141.9 130.2H154.6"/>
+        <circle class="junction ground" cx="141.9" cy="130.2" r="2.6"/>
+        <circle class="junction ground" cx="141.9" cy="155.6" r="2.6"/>
+        <circle class="junction ground" cx="180" cy="193.7" r="2.6"/>
+        <circle class="junction ground" cx="192.7" cy="155.6" r="2.6"/>
+        <circle class="junction ground" cx="192.7" cy="181" r="2.6"/>
+        <path class="cc" data-pads="I5 H5" d="M205.4 130.2H230.8"/>
+        <path class="cc" data-pads="I6 H6" d="M205.4 155.6H230.8"/>
+        <path class="video" data-pads="A1 A2" d="M27.6 54V28.6"/>
+        <path class="video" data-pads="A3 B5" d="M53 130.2V117.5H40.3V79.4H27.6"/>
+        <path class="video" data-pads="B6 A8" d="M27.6 206.4H40.3V168.3H53V155.6"/>
+        <path class="audio" data-pads="B1 D3" d="M103.8 79.4V66.7H91.1V41.3H65.7V28.6H53"/>
+        <path class="audio" data-pads="D4 E7" d="M129.2 181V168.3H116.5V104.8H103.8"/>
+        <path class="audio" data-pads="E8 C8" d="M78.4 206.4V219.1H129.2V206.4"/>
+      </g>
+      <use href="#component-terminals"/>
+      <use href="#external-terminals"/>
+    </g>
+  </g>
+  <g id="overlay-side" transform="translate(940 129)">
+    <text x="0" y="-38" class="heading">重ね合わせ面（部品面から見た向き）</text>
+    <use href="#board-grid"/>
+    <use href="#front-columns"/>
+    <use href="#rows"/>
+    <use href="#component-bodies" opacity=".48"/>
+    <use href="#board-wiring"/>
+    <use href="#component-terminals"/>
+    <use href="#external-terminals"/>
+    <use href="#polarity-marks"/>
+  </g>
+
+  <text x="60" y="395" class="heading">外部への接続</text>
+  <g class="caption">
+    <text x="60" y="420">メイン基板　A8 映像、C8 音声、G3 5 V、G6 GND</text>
+    <text x="60" y="442">AVI2HDMI　A1 映像、B1 音声、F6 AV共通GND</text>
+    <text x="60" y="464">電源スイッチ　H1（PTC側）、H2（本体側）</text>
+    <text x="60" y="490">外部の線色　映像 黄、音声 赤、GND 黒、本体5 V 青</text>
+    <text x="60" y="516">AVI2HDMI給電　F3（5 V）・E3（電源GND）</text>
+    <text x="60" y="538">E3とF6（AV共通GND）は基板上で共通。</text>
+    <text x="60" y="566">USB-Cの固定端子 L1・M1・L7・M7 は未接続。</text>
+  </g>
+
+  <text x="500" y="395" class="heading">部品と穴の割り当て</text>
+  <g class="caption">
+    <text x="500" y="420">PTC　D1–F1　MF-RX135/72-0（立て実装）</text>
+    <text x="500" y="442">C1　F4–F5　100 µF / 16 V（F4が＋）</text>
+    <text x="500" y="464">C2　G7–G8　0.1 µF / 50 V</text>
+    <text x="500" y="486">C3　B5–B6　470 µF / 16 V（B6が＋）</text>
+    <text x="500" y="508">C4　E7–E8　47 µF / 16 V（E8が＋）</text>
+    <text x="500" y="530">R3　A2–A3　100 Ω　／　R4　D3–D4　1 kΩ</text>
+    <text x="500" y="552">R1　H4–H5、R2　H6–H7　各5.1 kΩ</text>
+  </g>
+
+  <text x="940" y="395" class="heading">基板上で導通させる穴</text>
+  <g class="caption">
+    <text x="940" y="420">VBUS　I1–F1　／　PTC出力　D1–H1</text>
+    <text x="940" y="442">スイッチ後の5 V　H2・G3・F3・F4・G7</text>
+    <text x="940" y="464">GND　I4・I7・H4・H7・F5・G8・G6・F6・E3</text>
+    <text x="940" y="486">CC1　I5–H5　／　CC2　I6–H6</text>
+    <text x="940" y="508">映像　A1–A2、A3–B5、B6–A8</text>
+    <text x="940" y="530">音声　B1–D3、D4–E7、E8–C8</text>
+    <text x="940" y="562">I1 → PTC → H1 → スイッチ → H2</text>
+    <text x="940" y="584">H2からG3（本体）とF3（変換器）に分岐。</text>
+    <text x="940" y="616">配線上の小さな丸は、同じ信号線の分岐点。</text>
+    <text x="940" y="638">線は被覆ジャンパ線の経路案。実装時の隙間は未確認。</text>
+  </g>
+
+  <text x="500" y="586" class="heading">寸法の前提</text>
+  <g class="caption">
+    <text x="500" y="610">PTCの平面外形は最大12.26 × 3.1 mm。</text>
+    <text x="500" y="632">図面上でPTCからUSB-C基板まで約2.85 mm。</text>
+    <text x="500" y="654">PTCの高さは最大18.26 mm。筐体内の高さは要確認。</text>
+    <text x="500" y="676">USB-C電源とPTCには本体・変換器の合計電流が流れる。</text>
+  </g>
+  <text x="60" y="602" class="heading">基板内配線の凡例</text>
+  <g class="wiring">
+    <path class="vbus" d="M60 623h20"/>
+    <path class="ptc" d="M180 623h20"/>
+    <path class="power" d="M300 623h20"/>
+    <path class="ground" d="M60 647h20"/>
+    <path class="cc" d="M180 647h20"/>
+    <path class="video" d="M60 671h20"/>
+    <path class="audio" d="M180 671h20"/>
+  </g>
+  <g class="caption">
+    <text x="88" y="628">VBUS</text>
+    <text x="208" y="628">PTC出力</text>
+    <text x="328" y="628">スイッチ後5 V</text>
+    <text x="88" y="652">GND</text>
+    <text x="208" y="652">USB-C CC1・CC2</text>
+    <text x="88" y="676">映像</text>
+    <text x="208" y="676">音声</text>
+  </g>
+</svg>
