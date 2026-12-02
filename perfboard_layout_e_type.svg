@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="860" viewBox="0 0 920 860" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="722" viewBox="0 0 1360 722" role="img" aria-labelledby="title description">
   <title id="title">AE-E-TH ユニバーサル基板 実機の部品配置と配線</title>
-  <desc id="description">36 × 23.5 mm、2.54 mmピッチ、13列8行の基板。映像はA列、音声はD列。各列の1番はAVI2HDMIへの出力、2–3番は抵抗、5–6番は電解コンデンサー（6番がプラス）、8番はファミコンのメイン基板からの信号を受ける端子。電源MLCCはE1とE4、電源電解コンデンサーC1はF1とF4（F1がプラス）。ファミコンのメイン基板への5 VはG1、GNDはG7、電源スイッチの端子はH1（USB-C側）とH2（G1側）。AVI2HDMIの共通GNDはG4。AVI2HDMIの5 Vはファミコンと別給電。5.1 kΩ抵抗はH4とH5およびH6とH7。USB-C DIP化キットのピンはI1からI7。固定端子L1、M1、L7、M7は電気的に未接続。はんだ面は左右反転した穴座標と実機の配線を示す。</desc>
+  <desc id="description">36 × 23.5 mm、2.54 mmピッチ、13列8行の基板。映像はA列、音声はD列。各列の1番はAVI2HDMIへの出力、2–3番は抵抗、5–6番は電解コンデンサー（6番がプラス）、8番はファミコンのメイン基板からの信号を受ける端子。電源MLCCはE1とE4、電源電解コンデンサーC1はF1とF4（F1がプラス）。ファミコンのメイン基板への5 VはG1、GNDはG7、電源スイッチの端子はH1（USB-C側）とH2（G1側）。AVI2HDMIの共通GNDはG4。AVI2HDMIの5 Vはファミコンと別給電。5.1 kΩ抵抗はH4とH5およびH6とH7。USB-C DIP化キットのピンはI1からI7。固定端子L1、M1、L7、M7は電気的に未接続。はんだ面は左右反転した穴座標と実機の配線を示す。重ね合わせ面では、部品面の向きで部品と裏面配線を同じ穴座標に表示する。</desc>
   <defs>
     <style>
       text { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #182532; }
@@ -104,14 +104,14 @@
       <use href="#terminal" x="332.4" y="181"/>
     </g>
   </defs>
-  <rect width="920" height="860" fill="#fff"/>
+  <rect width="1360" height="722" fill="#fff"/>
   <text x="32" y="36" font-size="24" font-weight="700">AE-E-TH 実機の部品配置と配線</text>
   <text x="32" y="62" class="caption">Eタイプ　36 × 23.5 mm　2.54 mmピッチ　13列 × 8行</text>
   <g id="component-side" transform="translate(60 132)">
     <text x="0" y="-39" font-size="18" font-weight="700">部品面</text>
     <use href="#board"/>
     <use href="#row-labels"/>
-    <g class="coordinate">
+    <g id="component-column-labels" class="coordinate">
       <text x="27.6" y="-9">A</text>
       <text x="53" y="-9">B</text>
       <text x="78.4" y="-9">C</text>
@@ -161,8 +161,8 @@
         <path d="M365 73v64" stroke="#657786" stroke-width="2"/>
         <text x="330" y="109" font-size="13" font-weight="700" text-anchor="middle">USB-C</text>
       </g>
-      <use href="#confirmed-terminals"/>
     </g>
+    <use href="#confirmed-terminals"/>
   </g>
   <g id="solder-side" transform="translate(500 132)">
     <text x="0" y="-39" font-size="18" font-weight="700">はんだ面（部品面の左右反転）</text>
@@ -200,6 +200,15 @@
       <text x="27.6" y="-9">M</text>
     </g>
   </g>
+  <g id="overlay-side" transform="translate(940 132)">
+    <text x="0" y="-39" font-size="18" font-weight="700">重ね合わせ面（部品面から見た向き）</text>
+    <use href="#board"/>
+    <use href="#row-labels"/>
+    <use href="#component-column-labels"/>
+    <use href="#components" opacity="0.48"/>
+    <use href="#solder-wiring" transform="translate(360 0) scale(-1 1)"/>
+    <use href="#confirmed-terminals"/>
+  </g>
   <text x="60" y="394" font-size="16" font-weight="700">映像（A列）</text>
   <text x="500" y="394" font-size="16" font-weight="700">音声（D列）</text>
   <text x="60" y="509" font-size="16" font-weight="700">電源・USB-C</text>
@@ -208,17 +217,17 @@
     <text x="60" y="416">A1　AVI2HDMIへの出力</text>
     <text x="60" y="436">A2–A3　R3　100 Ω（MFS25F100RB）</text>
     <text x="60" y="456">A5–A6　C3　470 µF / 16 V（16WXA470MEFC8X9、A6が＋）</text>
-    <text x="60" y="476">A8　ファミコンのメイン基板からの信号入力</text>
+    <text x="60" y="476">A8　ファミコンのメイン基板からの映像入力（黄線）</text>
     <text x="500" y="416">D1　AVI2HDMIへの出力</text>
     <text x="500" y="436">D2–D3　R4　1 kΩ（MFS25F1KB）</text>
     <text x="500" y="456">D5–D6　C4　47 µF / 16 V（16PX47MEFC5X11、D6が＋）</text>
-    <text x="500" y="476">D8　ファミコンのメイン基板からの信号入力</text>
+    <text x="500" y="476">D8　ファミコンのメイン基板からの音声入力（赤線）</text>
     <text x="60" y="531">E1–E4　C2　0.1 µF / 50 V X7R（R15X7R104J2L705Y）</text>
     <text x="60" y="551">F1–F4　C1　100 µF / 16 V（16PX100MEFC5X11、F1が＋）</text>
     <text x="60" y="571">H4–H5・H6–H7　R1・R2　各5.1 kΩ（MFS25F5K1B）</text>
     <text x="60" y="591">I1〜I7・L1・M1・L7・M7　U1（AE-USB2.0-TYPE-C）</text>
     <text x="60" y="611">I1〜I7　ピンヘッダー7ピン分（PHA-1x40SG）</text>
-    <text x="60" y="631">G1（5 V）・G7（GND）　ファミコンのメイン基板</text>
+    <text x="60" y="631">G1（5 V・青線）／ G7（GND・黒線）　メイン基板</text>
     <text x="60" y="651">電源スイッチ　H1（USB-C側）・H2（G1側）</text>
     <text x="500" y="531">Eタイプ基板（AE-E-TH、秋月 112725）</text>
     <text x="500" y="551">AVI2HDMI（IC-RC2HD）　メインチップ MS1858E</text>
@@ -232,22 +241,23 @@
     <text x="500" y="692">A1 映像（黄線）／ D1 音声（赤線）／ G4 共通GND（黒線）</text>
   </g>
   <use href="#terminal" x="66" y="677"/>
-  <text x="60" y="731" font-size="16" font-weight="700">基板内配線の凡例</text>
+  <text x="940" y="394" font-size="16" font-weight="700">基板内配線の凡例</text>
   <g class="wiring">
-    <path class="video" d="M60 751h21"/>
-    <path class="audio" d="M194 751h21"/>
-    <path class="power" d="M328 751h21"/>
-    <path class="ground" d="M502 751h21"/>
-    <path class="cc" d="M636 751h21"/>
+    <path class="video" d="M940 411h21"/>
+    <path class="audio" d="M1120 411h21"/>
+    <path class="power" d="M940 435h21"/>
+    <path class="ground" d="M1120 435h21"/>
+    <path class="cc" d="M940 459h21"/>
   </g>
   <g class="caption">
-    <text x="88" y="756">映像</text>
-    <text x="222" y="756">音声</text>
-    <text x="356" y="756">5 V（スイッチ経由）</text>
-    <text x="530" y="756">GND</text>
-    <text x="664" y="756">USB-C CC1・CC2</text>
-    <text x="60" y="788">E1は5 V側、E4はGND側。H5はCC1、H6はCC2、H4・H7はGNDに接続。</text>
-    <text x="60" y="810">H1・H2には基板外の電源スイッチを接続。</text>
-    <text x="60" y="832">USB-C DIP化キットの固定端子 L1・M1・L7・M7 は電気的に未接続。</text>
+    <text x="968" y="416">映像</text>
+    <text x="1148" y="416">音声</text>
+    <text x="968" y="440">5 V（スイッチ経由）</text>
+    <text x="1148" y="440">GND</text>
+    <text x="968" y="464">USB-C CC1・CC2</text>
+    <text x="940" y="531">E1は5 V側、E4はGND側。</text>
+    <text x="940" y="551">H5はCC1、H6はCC2、H4・H7はGNDに接続。</text>
+    <text x="940" y="571">H1・H2には基板外の電源スイッチを接続。</text>
+    <text x="940" y="591">USB-Cの固定端子 L1・M1・L7・M7 は電気的に未接続。</text>
   </g>
 </svg>
