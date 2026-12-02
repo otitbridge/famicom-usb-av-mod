@@ -61,6 +61,7 @@ USB 給電まわりの構成と、実測・テレビ相性の記録は本プロ�
 |---|---|
 | [BOM.csv](BOM.csv) | 実機の部品と製作時の候補を記録した部品表（購入先・価格・搭載状況の備考） |
 | [perfboard_layout_e_type.svg](perfboard_layout_e_type.svg) | Eタイプ基板の実機配置図、外部接続端子、はんだ面の配線 |
+| [perfboard_layout_e_type_ptc.svg](perfboard_layout_e_type_ptc.svg) | PTC搭載・USB-C共用給電案（未製作）。ファミコンとAVI2HDMIを1つのUSB-C入力から給電する配置・配線図 |
 | [perfboard_layout_v0.svg](perfboard_layout_v0.svg) | RCAジャックを使う初期構想の配置図 |
 | [famicom_hvc_cpu_07_codex_handoff_2026-11-22.md](famicom_hvc_cpu_07_codex_handoff_2026-11-22.md) | 試作までの経緯・実測記録をまとめた作業メモ |
 
